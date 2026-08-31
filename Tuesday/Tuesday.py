@@ -7,6 +7,8 @@ PATTERN = r"""'(?i:[sdmt]|ll|ve|re)|[^\r\n\p{L}\p{N}]?+\p{L}++|\p{N}{1,3}+| ?[^\
 class Tuesday(BaseTokenizer):
     def __init__(self):
         super().__init__()
+        self.merges = {}
+        self.vocab = []
         self.pattern = re.compile(PATTERN)
     
     def register_special(self, special_tokens, starting_id):
@@ -35,6 +37,9 @@ class Tuesday(BaseTokenizer):
     def encode(self, text, merges, specials=None, fast_encode=False):
         encodings = []
 
+        if self.merges != {}:
+            merges = self.merges
+
         if specials is not None:
             segments = self.split_on_special(text)
         else:
@@ -50,7 +55,7 @@ class Tuesday(BaseTokenizer):
             if not fast_encode:
                 chunks = self.encode_chunk(segment)
                 for pair,new_id in merges.items():
-                    chunks = [self.merge_pair(chunk, pair, new_id) for chunk in chunks]
+                    chunks = [merge_pair(chunk, pair, new_id) for chunk in chunks]
                 encodings.extend(token for chunk in chunks for token in chunk)
             elif fast_encode == True:
                 for word in re.findall(self.pattern, segment):
@@ -105,6 +110,9 @@ class Tuesday(BaseTokenizer):
 
     def decode(self, ids, vocab, specials=None):
         bytes = []
+
+        if self.vocab != []:
+            vocab = self.vocab
 
         for id in ids:
             if specials is not None and id in specials:

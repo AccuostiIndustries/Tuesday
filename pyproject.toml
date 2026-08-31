@@ -1,6 +1,6 @@
 [project]
 name = "Tuesday"
-version = "1.2.0"
+version = "1.2.1"
 description = "Tuesday is an ultra easy-to-use BPE Tokenizer."
 readme = "README.md"
 license = { file = "LICENSE" }
