@@ -1,8 +1,12 @@
 # Tuesday Release Notes
 Here you can find a list of all the changes made to Tuesday over time.
 
-## Release 1.2.1
+## Release 1.2.2
 ### This release includes bug fixes and improvements.
+- Fixed an issue where calling encode() or decode() without passing in merges or vocab would yield unexpected results
+
+## Release 1.2.1
+#### This release includes bug fixes and improvements.
 - Calling encode or decode no longer requires manually passing in merges or vocab
 - Fixed an issue where running naive encode would fail when calling "merge_pair"
 
