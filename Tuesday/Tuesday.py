@@ -34,11 +34,13 @@ class Tuesday(BaseTokenizer):
 
         return encoded_chunk
     
-    def encode(self, text, merges, specials=None, fast_encode=False):
+    def encode(self, text, specials=None, fast_encode=False):
         encodings = []
 
         if self.merges != {}:
             merges = self.merges
+        else:
+            print("ENCODING ERROR: No merges found.")
 
         if specials is not None:
             segments = self.split_on_special(text)
@@ -108,11 +110,13 @@ class Tuesday(BaseTokenizer):
 
         return encodings
 
-    def decode(self, ids, vocab, specials=None):
+    def decode(self, ids, specials=None):
         bytes = []
 
         if self.vocab != []:
             vocab = self.vocab
+        else: 
+            print("DECODING ERROR: No vocab found.")
 
         for id in ids:
             if specials is not None and id in specials:
