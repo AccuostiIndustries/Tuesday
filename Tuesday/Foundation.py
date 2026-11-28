@@ -77,10 +77,10 @@ class BaseTokenizer:
         self.vocab, self.specials = self.buildVocab()
         self.pattern = ""
 
-    def encode(self, text, merges, specials=None):
+    def encode(self, text, specials=None):
         raise NotImplementedError
     
-    def decode(self, ids, vocab, specials=None):
+    def decode(self, ids, specials=None):
         raise NotImplementedError
 
     def getEncoding(self, text):
