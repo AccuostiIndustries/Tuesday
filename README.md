@@ -9,7 +9,7 @@ Simply open your terminal or command line interface and paste the following.
 >pip install git+https://github.com/AccuostiIndustries/Tuesday.git
 
 ### Usage
-Tuesday can be imported into your project file and initialized in just a few simple lines of code.
+Tuesday can be imported into your project and initialized in just a few simple lines of code.
 
 ```python
 import Tuesday
